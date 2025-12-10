@@ -26,3 +26,8 @@ ci_secrets.env
 /run-benchmark.sh
 /cosmos-cookbook/
 
+
+*/.venv/*
+*/venv/*
+*/ngc-cli/*
+*ngc*

@@ -76,7 +76,10 @@ def generate_dockerfile(  # noqa: PLR0913
 
     # Write the rendered Dockerfile to disk
     if not dockerfile_output_path:
-        dockerfile_output_path = pathlib.Path(tempfile.gettempdir()) / "Dockerfile"  # Default output
+        # Use a unique temp file to avoid permission conflicts with existing /tmp/Dockerfile
+        fd, temp_path = tempfile.mkstemp(prefix="Dockerfile_", suffix="")
+        os.close(fd)
+        dockerfile_output_path = pathlib.Path(temp_path)
     dockerfile_output_path.write_text(contents)
     logger.info(f"Dockerfile written to: {dockerfile_output_path}")
     return dockerfile_output_path
